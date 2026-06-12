@@ -1,0 +1,4 @@
+sqlite
+/media
+.venv
+db.sqlite3

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Books</title>
+</head>
+<body>
+    <h1> {{title}}</h1>
+    <form action="" method="post"  enctype="multipart/form-data">
+        
+        {% csrf_token %}
+        <label for="title"value=>Title</label>
+        <input type="text" name="title"  value="{{  book.title | default:' ' }}"> <br>
+
+        <label for="price">price</label>
+        <input type="number" name="price" value="{{  book.price | default:' ' }}"  required> <br>
+        
+        <label for="author">Author</label>
+        <select name="author" id="author" required>
+    {% for author in authors %}
+        <option value="{{ author.id }}" {% if author.id == book.author.id %}  selected {% endif %}>{{ author.name }}</option>
+    {% endfor %} 
+</select><br>
+
+        <label for="quantity">quantity</label>
+        <input type="number" name="quantity"  value="{{  book.quantity | default:' ' }}" required> <br>
+
+        <label for="description">description</label>
+        <input type="text" name="description" value="{{  book.description | default:' ' }}"> <br>
+
+        <label for="photo">Photo</label>
+        <input type="file" name="photo"> <br>
+
+
+        <button type="submit">Save</button>
+
+    </form>
+    
+</body>
+</html>
